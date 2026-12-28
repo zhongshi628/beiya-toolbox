@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>创造与魔法 · 贝雅全能工具箱</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">贝</div>
+        <div>
+          <h1>贝雅全能工具箱</h1>
+          <p class="subtitle">饲料算料 · 宠物融合 · 食谱反查 · 法阵附魔与刷新</p>
+        </div>
+      </div>
+      <button class="cart-btn" id="openCartBtn" title="查看已加入的备料总清单">
+        🧺 备料单 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <!-- 四大核心纯工具导航 -->
+    <nav class="main-tabs" role="tablist" aria-label="工具模块切换">
+      <button class="tab-btn active" data-tab="feed" role="tab">饲料算料</button>
+      <button class="tab-btn" data-tab="fusion" role="tab">融合资质</button>
+      <button class="tab-btn" data-tab="cook" role="tab">食谱反查</button>
+      <button class="tab-btn" data-tab="magic" role="tab">法阵刷新</button>
+    </nav>
+
+    <!-- 模块 1：饲料配方 & 原料计算器 -->
+    <section class="panel" id="tab-feed">
+      <div class="card">
+        <input type="search" id="feedSearch" class="search-input" placeholder="搜索宠物或坐骑名 / 材料（如：独角兽、霸王龙、精灵鱼）" />
+        <div class="chip-row" id="feedCatChips">
+          <button class="chip active" data-cat="all">全部 (17)</button>
+          <button class="chip" data-cat="fly">飞行坐骑</button>
+          <button class="chip" data-cat="mount">陆地 / 水上</button>
+          <button class="chip" data-cat="pet">战宠 / BOSS</button>
+        </div>
+        <p class="hint-line">💡 农作物饲料包默认按 <strong>1 包 = 5 个原作物</strong> 自动折算，可自定义包数并加入「备料单」合并统计。</p>
+      </div>
+
+      <div class="list-stack" id="feedList"></div>
+    </section>
+
+    <!-- 模块 2：宠物融合路线 & 融合石/资质计算器 -->
+    <section class="panel hidden" id="tab-fusion">
+      <div class="card">
+        <h2 class="sec-title">1. 选择目标融合宠，核算融合石与前置路线</h2>
+        <div class="fusion-picker" id="fusionPicker"></div>
+        <div class="fusion-summary" id="fusionSummary"></div>
+        <div class="fusion-steps" id="fusionSteps"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">2. 宠物初始总资质 & 可进阶上限计算器</h2>
+        <p class="hint-line">按常用公式 <code>(生命 + 攻击 + 防御 + 魔攻) × 1000</code> 核算未进阶初始总资质，自动对照上方所选融合宠的升阶门槛。</p>
+        <div class="qual-grid">
+          <label class="num-field"><span>生命资质</span><input type="number" step="0.001" id="qHp" placeholder="如 3.200" /></label>
+          <label class="num-field"><span>攻击资质</span><input type="number" step="0.001" id="qAtk" placeholder="如 1.850" /></label>
+          <label class="num-field"><span>防御资质</span><input type="number" step="0.001" id="qDef" placeholder="如 1.200" /></label>
+          <label class="num-field"><span>魔攻资质</span><input type="number" step="0.001" id="qMag" placeholder="如 1.150" /></label>
+        </div>
+        <div class="qual-result" id="qualResult">输入 4 项初始资质后自动计算总资质与建议可升阶数。</div>
+      </div>
+    </section>
+
+    <!-- 模块 3：烹饪食谱 & 背包食材反查 -->
+    <section class="panel hidden" id="tab-cook">
+      <div class="card">
+        <div class="sub-switch">
+          <button class="sub-btn active" data-cookmode="search">按菜名搜食谱</button>
+          <button class="sub-btn" data-cookmode="reverse">勾选背包食材反查</button>
+        </div>
+
+        <div id="cookSearchBox">
+          <input type="search" id="cookSearch" class="search-input" placeholder="输入料理名或食材（如：牛排、鲍鱼、耐力）" />
+        </div>
+
+        <div id="cookReverseBox" class="hidden">
+          <div class="rev-head">
+            <span class="hint-line">点击勾选你背包里现有的食材：</span>
+            <button class="link-btn" id="clearIngBtn">清空已选</button>
+          </div>
+          <div class="ing-pool" id="ingPool"></div>
+        </div>
+      </div>
+
+      <div class="list-stack" id="cookList"></div>
+    </section>
+
+    <!-- 模块 4：魔法阵画法 + 附魔石速查 + 刷新时间记录器 -->
+    <section class="panel hidden" id="tab-magic">
+      <div class="card">
+        <h2 class="sec-title">1. 魔杖手绘魔法阵图解速查</h2>
+        <p class="hint-line">使用魔杖点击右下角施法盘一笔画出对应图形；用冰魔法（正方形）对金/银矿释放后挖掘可获古战场附魔石。</p>
+        <div class="rune-grid" id="runeGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">2. 常用附魔石属性速查表</h2>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>附魔石</th>
+                <th>武器 / 工具</th>
+                <th>防具部位</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>火附魔石</strong></td>
+                <td>提升武器攻击力上限（推荐弓、刀）</td>
+                <td>裤子增加防御力</td>
+              </tr>
+              <tr>
+                <td><strong>冰附魔石</strong></td>
+                <td>增加对矿石伤害（推荐矿镐）</td>
+                <td>头盔 / 铠甲增加生命上限</td>
+              </tr>
+              <tr>
+                <td><strong>电附魔石</strong></td>
+                <td>增加对树木伤害（推荐斧头）</td>
+                <td>头盔 / 铠甲增加生命上限</td>
+              </tr>
+              <tr>
+                <td><strong>古战场附魔石</strong></td>
+                <td>增加对古战场怪物特攻伤害</td>
+                <td>减少古战场怪物伤害</td>
+              </tr>
+              <tr>
+                <td><strong>远古附魔石</strong></td>
+                <td>大幅提升对世界 / 祭坛 / 远古 BOSS 伤害</td>
+                <td>特殊进阶防具属性</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title">3. 稀有坐骑与资源刷新时间记录器</h2>
+          <button class="link-btn" id="clearTimerBtn">清空记录</button>
+        </div>
+        <p class="hint-line">刷新通常有 ±5~10 分钟随机波动。记录刚被捕捉/刚采摘的时刻，自动推算下次刷新窗口（本地保存）。</p>
+        <div class="spawn-list" id="spawnList"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      纯静态查表与数值核算工具 · 零联网依赖 · 本地离线可用
+    </footer>
+  </main>
+
+  <!-- 合并备料单弹窗 -->
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cartTitle">🧺 饲料合并备料总清单</h3>
+        <button class="close-btn" id="closeCartBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="cart-body" id="cartBody"></div>
+      <div class="cart-foot">
+        <button class="secondary-btn" id="clearCartBtn">清空清单</button>
+        <button class="primary-btn" id="copyCartBtn">📋 复制文本清单</button>
+      </div>
+      <p class="copy-tip hidden" id="copyTip"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
