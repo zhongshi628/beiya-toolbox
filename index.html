@@ -21,8 +21,8 @@
       <div class="brand">
         <div class="seal" aria-hidden="true">贝</div>
         <div>
-          <h1>贝雅全能工具箱</h1>
-          <p class="subtitle">饲料算料 · 宠物融合 · 食谱反查 · 法阵附魔与刷新</p>
+          <h1>贝雅全能工具箱 <small style="font-size:11px;color:#34d399;font-weight:700;">2026新版</small></h1>
+          <p class="subtitle">41种全区饲料 · 6大融合 · 食谱反查 · 法阵与新版本速查</p>
         </div>
       </div>
       <button class="cart-btn" id="openCartBtn" title="查看已加入的备料总清单">
@@ -41,11 +41,12 @@
     <!-- 模块 1：饲料配方 & 原料计算器 -->
     <section class="panel" id="tab-feed">
       <div class="card">
-        <input type="search" id="feedSearch" class="search-input" placeholder="搜索宠物或坐骑名 / 材料（如：独角兽、霸王龙、精灵鱼）" />
+        <input type="search" id="feedSearch" class="search-input" placeholder="搜宠物/坐骑/区域/材料（如：羽蛇神、星月鳐、沉眠凶鲨、冥厄兽、独角兽）" />
         <div class="chip-row" id="feedCatChips">
-          <button class="chip active" data-cat="all">全部 (17)</button>
+          <button class="chip active" data-cat="all">全部 (41)</button>
+          <button class="chip" data-cat="newver">2025-26新版/异界</button>
           <button class="chip" data-cat="fly">飞行坐骑</button>
-          <button class="chip" data-cat="mount">陆地 / 水上</button>
+          <button class="chip" data-cat="mount">陆地 / 深海</button>
           <button class="chip" data-cat="pet">战宠 / BOSS</button>
         </div>
         <p class="hint-line">💡 农作物饲料包默认按 <strong>1 包 = 5 个原作物</strong> 自动折算，可自定义包数并加入「备料单」合并统计。</p>
@@ -102,6 +103,14 @@
 
     <!-- 模块 4：魔法阵画法 + 附魔石速查 + 刷新时间记录器 -->
     <section class="panel hidden" id="tab-magic">
+      <div class="card">
+        <h2 class="sec-title">0. 2025–2026 大版本核心新机制速查</h2>
+        <div class="hint-line">
+          <p>• <strong>「苍羽神祇」版本（特诺奇蒂特兰 / 太阳祭典副本）</strong>：新增核心神祇级伙伴<strong>羽蛇神</strong>（非传统饲料敲晕抓捕，战宠需 <strong>50 远古花苞 + 1 羽蛇图腾</strong>，坐骑需 <strong>50 羽蛇之鳞 + 1 羽蛇图腾</strong>），同步开放<strong>宠物潜能与协战</strong>系统（大地三角龙、坚守甲龙、狂野巨兽龙等可触发协战辅助）。</p>
+          <p style="margin-top:6px;">• <strong>「龙墟初谒」版本（深海龙墟）</strong>：主打深海副本探索、<strong>潜鳞系列武器与宝珠</strong>、纳坦遗珍兑换、龟人打工及阵营对决玩法。</p>
+        </div>
+      </div>
+
       <div class="card">
         <h2 class="sec-title">1. 魔杖手绘魔法阵图解速查</h2>
         <p class="hint-line">使用魔杖点击右下角施法盘一笔画出对应图形；用冰魔法（正方形）对金/银矿释放后挖掘可获古战场附魔石。</p>

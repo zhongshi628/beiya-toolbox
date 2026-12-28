@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beiya-toolbox-v1';
+const CACHE_NAME = 'beiya-toolbox-v2';
 const ASSETS = [
   './',
   './index.html',

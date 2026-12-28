@@ -16,8 +16,118 @@
     try { window.localStorage.setItem(k, String(v)); } catch {}
   }
 
-  // --- 模块 1：已核实饲料配方库（packFactor=5 表示工作台 5 作物合 1 饲料包）---
+  // --- 模块 1：2026 最新版全区饲料与兑换配方库（共 41 种）---
   const FEEDS = [
+    // 2025-2026 新版本 / 异界 / 星域 / 深海 / 地火深渊
+    {
+      id: 'yushe_pet', name: '羽蛇神（战宠）', cat: 'newver', catName: '苍羽神祇新版', packs: 1, range: '太阳祭典副本兑换',
+      mats: [
+        { name: '远古花苞 ×50', raw: '远古花苞', perPack: 50 },
+        { name: '羽蛇图腾 ×1', raw: '羽蛇图腾', perPack: 1 },
+      ],
+    },
+    {
+      id: 'yushe_mount', name: '羽蛇神（坐骑）', cat: 'newver', catName: '苍羽神祇新版', packs: 1, range: '羽蛇鳞匣/副本解锁',
+      mats: [
+        { name: '羽蛇之鳞 ×50', raw: '羽蛇之鳞', perPack: 50 },
+        { name: '羽蛇图腾 ×1', raw: '羽蛇图腾', perPack: 1 },
+      ],
+    },
+    {
+      id: 'starray', name: '星月鳐', cat: 'newver', catName: '星域飞行坐骑', packs: 60, range: '约60包',
+      mats: [
+        { name: '往昔酿', raw: '往昔酿', perPack: 1 },
+        { name: '天空果实', raw: '天空果实', perPack: 1 },
+        { name: '星晶花', raw: '星晶花', perPack: 1 },
+      ],
+    },
+    {
+      id: 'stardust', name: '星尘蝶', cat: 'newver', catName: '星域宠物', packs: 30, range: '星域配方',
+      mats: [
+        { name: '漂浮种子', raw: '漂浮种子', perPack: 1 },
+        { name: '离界树脂', raw: '离界树脂', perPack: 1 },
+        { name: '地脉叶', raw: '地脉叶', perPack: 1 },
+      ],
+    },
+    {
+      id: 'sleepshark', name: '沉眠凶鲨', cat: 'newver', catName: '沉眠之海坐骑', packs: 111, range: '保底111包',
+      mats: [
+        { name: '罕见肉', raw: '罕见肉', perPack: 1 },
+        { name: '梦幻水母', raw: '梦幻水母', perPack: 1 },
+        { name: '水晶睡莲', raw: '水晶睡莲', perPack: 1 },
+      ],
+    },
+    {
+      id: 'liaohailong', name: '疗海龙', cat: 'newver', catName: '沉眠之海战宠', packs: 20, range: '保底20包',
+      mats: [
+        { name: '碎珍珠饲料包', raw: '碎珍珠', perPack: 5 },
+        { name: '迷离虾', raw: '迷离虾', perPack: 1 },
+        { name: '水芦果饲料包', raw: '水芦果', perPack: 5 },
+      ],
+    },
+    {
+      id: 'yuhailong', name: '愈海龙', cat: 'newver', catName: '沉眠之海战宠', packs: 25, range: '保底25包',
+      mats: [
+        { name: '碎珍珠饲料包', raw: '碎珍珠', perPack: 5 },
+        { name: '迷离虾王', raw: '迷离虾王', perPack: 1 },
+        { name: '水芦果饲料包', raw: '水芦果', perPack: 5 },
+      ],
+    },
+    {
+      id: 'scaleturtle', name: '鳞甲海龟', cat: 'newver', catName: '沉眠之海', packs: 13, range: '保底13包',
+      mats: [
+        { name: '银色海带', raw: '银色海带', perPack: 1 },
+        { name: '水芦果饲料包', raw: '水芦果', perPack: 5 },
+        { name: '小海星', raw: '小海星', perPack: 1 },
+      ],
+    },
+    {
+      id: 'spiketurtle', name: '棘甲海龟', cat: 'newver', catName: '沉眠之海', packs: 18, range: '保底18包',
+      mats: [
+        { name: '银色海带', raw: '银色海带', perPack: 1 },
+        { name: '水芦果饲料包', raw: '水芦果', perPack: 5 },
+        { name: '大海星', raw: '大海星', perPack: 1 },
+      ],
+    },
+    {
+      id: 'minge', name: '冥厄兽', cat: 'newver', catName: '地火深渊', packs: 30, range: '保底30包',
+      mats: [
+        { name: '班彩螺', raw: '班彩螺', perPack: 1 },
+        { name: '矿源虫腿', raw: '矿源虫腿', perPack: 1 },
+        { name: '稀有肉', raw: '稀有肉', perPack: 1 },
+      ],
+    },
+    {
+      id: 'zaiminge', name: '灾冥厄兽', cat: 'newver', catName: '地火深渊', packs: 35, range: '保底35包',
+      mats: [
+        { name: '班彩螺', raw: '班彩螺', perPack: 1 },
+        { name: '矿源虫腿', raw: '矿源虫腿', perPack: 1 },
+        { name: '罕见肉', raw: '罕见肉', perPack: 1 },
+      ],
+    },
+    {
+      id: 'yanyan', name: '焰岩犬', cat: 'newver', catName: '地火深渊', packs: 30, range: '保底30包',
+      mats: [
+        { name: '奇异菇', raw: '奇异菇', perPack: 1 },
+        { name: '矿源虫腿', raw: '矿源虫腿', perPack: 1 },
+        { name: '稀有肉', raw: '稀有肉', perPack: 1 },
+      ],
+    },
+    {
+      id: 'lavadog', name: '熔岩魔犬', cat: 'newver', catName: '地火深渊', packs: 35, range: '保底35包',
+      mats: [
+        { name: '奇异菇', raw: '奇异菇', perPack: 1 },
+        { name: '矿源虫腿', raw: '矿源虫腿', perPack: 1 },
+        { name: '罕见肉', raw: '罕见肉', perPack: 1 },
+      ],
+    },
+    {
+      id: 'fusionbug', name: '聚变矿源虫', cat: 'newver', catName: '地火深渊', packs: 80, range: '约80个',
+      mats: [
+        { name: '蕴能结晶', raw: '蕴能结晶', perPack: 1 },
+      ],
+    },
+    // 飞行坐骑
     {
       id: 'yunban', name: '云斑鹦鸟', cat: 'fly', catName: '飞行坐骑', packs: 55, range: '55~60包',
       mats: [
@@ -35,15 +145,15 @@
       ],
     },
     {
-      id: 'firedragon', name: '熔火龙', cat: 'fly', catName: '飞行坐骑', packs: 85, range: '约85包',
+      id: 'firedragon', name: '熔火龙（飞龙）', cat: 'fly', catName: '飞行坐骑', packs: 100, range: '85~100包保底',
       mats: [
         { name: '精灵鱼', raw: '精灵鱼', perPack: 1 },
+        { name: '龙涎果', raw: '龙涎果', perPack: 1 },
         { name: '罕见肉', raw: '罕见肉', perPack: 1 },
-        { name: '龙涎草', raw: '龙涎草', perPack: 1 },
       ],
     },
     {
-      id: 'bonedragon', name: '北境骨龙', cat: 'fly', catName: '飞行坐骑', packs: 95, range: '约95包',
+      id: 'bonedragon', name: '北境骨龙', cat: 'fly', catName: '飞行坐骑', packs: 95, range: '95~100包',
       mats: [
         { name: '冰龙涎草', raw: '冰龙涎草', perPack: 1 },
         { name: '北境鳕鱼', raw: '北境鳕鱼', perPack: 1 },
@@ -51,19 +161,28 @@
       ],
     },
     {
-      id: 'rhinobird', name: '北境犀鸟', cat: 'fly', catName: '飞行坐骑', packs: 110, range: '约110包',
+      id: 'rhinobird', name: '北境犀鸟（冰鸟）', cat: 'fly', catName: '飞行坐骑', packs: 110, range: '110~115包',
       mats: [
-        { name: '冰精', raw: '冰精', perPack: 1 },
+        { name: '北境松果饲料包', raw: '北境松果', perPack: 5 },
         { name: '鳐鱼', raw: '鳐鱼', perPack: 1 },
-        { name: '冰河松果包', raw: '冰河松果', perPack: 5 },
+        { name: '冰精', raw: '冰精', perPack: 1 },
       ],
     },
+    // 陆地 / 水上坐骑
     {
       id: 'unicorn', name: '独角兽', cat: 'mount', catName: '陆地坐骑', packs: 120, range: '约120包',
       mats: [
         { name: '精灵鱼', raw: '精灵鱼', perPack: 1 },
         { name: '草莓饲喂料', raw: '草莓', perPack: 5 },
         { name: '帝王蟹', raw: '帝王蟹', perPack: 1 },
+      ],
+    },
+    {
+      id: 'bluebird', name: '青鸟 / 蓝色陆行鸟', cat: 'mount', catName: '陆地坐骑', packs: 110, range: '110包保底',
+      mats: [
+        { name: '红莲饲喂料', raw: '红莲', perPack: 5 },
+        { name: '洋葱饲喂料', raw: '洋葱', perPack: 5 },
+        { name: '罕见饲喂肉', raw: '罕见肉', perPack: 1 },
       ],
     },
     {
@@ -75,28 +194,52 @@
       ],
     },
     {
-      id: 'firehorse', name: '火马', cat: 'mount', catName: '陆地坐骑', packs: 14, range: '约14包',
+      id: 'firehorse', name: '红马 / 火马', cat: 'mount', catName: '陆地坐骑', packs: 14, range: '13~14包',
       mats: [
         { name: '辣椒饲料包', raw: '辣椒', perPack: 5 },
         { name: '小麦饲料包', raw: '小麦', perPack: 5 },
-        { name: '优质肉', raw: '优质肉', perPack: 1 },
+        { name: '优质饲喂肉', raw: '优质肉', perPack: 1 },
       ],
     },
     {
-      id: 'chocobo', name: '陆行鸟（普通）', cat: 'mount', catName: '陆地坐骑', packs: 15, range: '12~15包(稳妥多备)',
+      id: 'bluehorse', name: '蓝马', cat: 'mount', catName: '陆地坐骑', packs: 9, range: '8~9包',
+      mats: [
+        { name: '河豚', raw: '河豚', perPack: 1 },
+        { name: '小麦饲喂料', raw: '小麦', perPack: 5 },
+        { name: '玉米饲喂料', raw: '玉米', perPack: 5 },
+      ],
+    },
+    {
+      id: 'chocobo', name: '陆行鸟（普通）', cat: 'mount', catName: '陆地坐骑', packs: 15, range: '12~15包',
       mats: [
         { name: '小麦饲料包', raw: '小麦', perPack: 5 },
         { name: '胡萝卜饲料包', raw: '胡萝卜', perPack: 5 },
       ],
     },
     {
-      id: 'tigershark', name: '虎皮鲨', cat: 'mount', catName: '水上坐骑', packs: 110, range: '约110包',
+      id: 'camel', name: '骆驼', cat: 'mount', catName: '新手坐骑', packs: 7, range: '6~7包',
+      mats: [
+        { name: '小麦饲喂料', raw: '小麦', perPack: 5 },
+        { name: '玉米饲喂料', raw: '玉米', perPack: 5 },
+      ],
+    },
+    {
+      id: 'tigershark', name: '虎皮鲨', cat: 'mount', catName: '水上坐骑', packs: 110, range: '110包保底',
       mats: [
         { name: '罕见肉', raw: '罕见肉', perPack: 1 },
         { name: '金龙鱼', raw: '金龙鱼', perPack: 1 },
         { name: '小丑鱼', raw: '小丑鱼', perPack: 1 },
       ],
     },
+    {
+      id: 'makoshark', name: '灰鲭鲨', cat: 'mount', catName: '水上坐骑', packs: 60, range: '60包保底',
+      mats: [
+        { name: '稀有肉', raw: '稀有肉', perPack: 1 },
+        { name: '蓝莲饲喂包', raw: '蓝莲', perPack: 5 },
+        { name: '小丑鱼', raw: '小丑鱼', perPack: 1 },
+      ],
+    },
+    // 战宠 / BOSS
     {
       id: 'trex', name: '霸王龙', cat: 'pet', catName: '战宠 / BOSS', packs: 15, range: '13~15包',
       mats: [
@@ -114,23 +257,71 @@
       ],
     },
     {
-      id: 'mammoth', name: '猛犸象', cat: 'pet', catName: '战宠 / 坐骑', packs: 15, range: '约15包',
+      id: 'crocdragon', name: '上古鳄龙', cat: 'pet', catName: '战宠 / BOSS', packs: 55, range: '55包保底',
       mats: [
-        { name: '大龙虾', raw: '大龙虾', perPack: 1 },
-        { name: '胡萝卜饲喂料', raw: '胡萝卜', perPack: 5 },
-        { name: '松果', raw: '松果', perPack: 1 },
+        { name: '鲍鱼', raw: '鲍鱼', perPack: 1 },
+        { name: '桂鱼', raw: '桂鱼', perPack: 1 },
+        { name: '章鱼', raw: '章鱼', perPack: 1 },
       ],
     },
     {
-      id: 'snowmammoth', name: '雪猛犸', cat: 'pet', catName: '战宠 / 坐骑', packs: 15, range: '约15包',
+      id: 'icevenomking', name: '冰毒液龙王', cat: 'pet', catName: '高阶战宠', packs: 55, range: '55包稳',
       mats: [
-        { name: '大龙虾', raw: '大龙虾', perPack: 1 },
-        { name: '玉米饲喂料', raw: '玉米', perPack: 5 },
-        { name: '土豆饲喂料', raw: '土豆', perPack: 5 },
+        { name: '霜冻之花', raw: '霜冻之花', perPack: 1 },
+        { name: '乌龟蛋饲料包', raw: '乌龟蛋', perPack: 5 },
+        { name: '冰精', raw: '冰精', perPack: 1 },
       ],
     },
     {
-      id: 'rabbitking', name: '暴力兔王', cat: 'pet', catName: '热门战宠', packs: 25, range: '约25包',
+      id: 'icevenom', name: '冰毒液龙', cat: 'pet', catName: '高阶战宠', packs: 50, range: '50包稳',
+      mats: [
+        { name: '北极冰鱼饲料包', raw: '北极冰鱼', perPack: 5 },
+        { name: '鸡蛋饲料包', raw: '鸡蛋', perPack: 5 },
+        { name: '冰精', raw: '冰精', perPack: 1 },
+      ],
+    },
+    {
+      id: 'firetigerking', name: '岩火剑齿虎王', cat: 'pet', catName: '白虎融合胚子', packs: 35, range: '35包保底',
+      mats: [
+        { name: '稀有饲喂肉', raw: '稀有肉', perPack: 1 },
+        { name: '罕见饲喂肉', raw: '罕见肉', perPack: 1 },
+        { name: '大扇贝饲喂料', raw: '大扇贝', perPack: 5 },
+      ],
+    },
+    {
+      id: 'firetiger', name: '岩火剑齿虎', cat: 'pet', catName: '白虎融合胚子', packs: 30, range: '30包保底',
+      mats: [
+        { name: '优质饲喂肉', raw: '优质肉', perPack: 1 },
+        { name: '稀有饲喂肉', raw: '稀有肉', perPack: 1 },
+        { name: '大扇贝饲喂料', raw: '大扇贝', perPack: 5 },
+      ],
+    },
+    {
+      id: 'bigsalamander', name: '大顽皮蝾螈', cat: 'pet', catName: '45级战宠', packs: 30, range: '保底30包',
+      mats: [
+        { name: '稀有肉', raw: '稀有肉', perPack: 1 },
+        { name: '弹涂鱼饲料包', raw: '弹涂鱼', perPack: 5 },
+        { name: '黄豆饲料包', raw: '黄豆', perPack: 5 },
+      ],
+    },
+    {
+      id: 'smallsalamander', name: '小顽皮蝾螈', cat: 'pet', catName: '40级战宠', packs: 20, range: '保底20包',
+      mats: [
+        { name: '优质肉', raw: '优质肉', perPack: 1 },
+        { name: '弹涂鱼饲料包', raw: '弹涂鱼', perPack: 5 },
+        { name: '黄豆饲料包', raw: '黄豆', perPack: 5 },
+      ],
+    },
+    {
+      id: 'mammoth', name: '猛犸象 / 雪猛犸', cat: 'pet', catName: '巨人融合胚子', packs: 15, range: '约15包',
+      mats: [
+        { name: '大龙虾', raw: '大龙虾', perPack: 1 },
+        { name: '胡萝卜/玉米饲喂料', raw: '胡萝卜或玉米', perPack: 5 },
+        { name: '松果/土豆饲喂料', raw: '松果或土豆包', perPack: 1 },
+      ],
+    },
+    {
+      id: 'rabbitking', name: '暴力兔王', cat: 'pet', catName: '疯疯兔胚子', packs: 25, range: '20~25包',
       mats: [
         { name: '竹笋饲喂料', raw: '竹笋', perPack: 5 },
         { name: '胡萝卜饲喂料', raw: '胡萝卜', perPack: 5 },
@@ -138,7 +329,7 @@
       ],
     },
     {
-      id: 'venomking', name: '毒液龙王', cat: 'pet', catName: '热门战宠', packs: 25, range: '约25包',
+      id: 'venomking', name: '毒液龙王', cat: 'pet', catName: '紫蝠龙胚子', packs: 25, range: '20~25包',
       mats: [
         { name: '龟蛋', raw: '龟蛋', perPack: 1 },
         { name: '毒蘑菇饲喂料', raw: '毒蘑菇', perPack: 5 },
@@ -146,17 +337,27 @@
       ],
     },
     {
-      id: 'tigerking', name: '剑齿虎王', cat: 'pet', catName: '热门战宠', packs: 13, range: '约13包',
+      id: 'saberking', name: '剑齿虎王', cat: 'pet', catName: '白虎融合胚子', packs: 13, range: '12~13包',
       mats: [
         { name: '小龙虾', raw: '小龙虾', perPack: 1 },
         { name: '优质肉', raw: '优质肉', perPack: 1 },
-        { name: '牛肉', raw: '生牛排/牛肉', perPack: 1 },
+        { name: '牛肉', raw: '牛肉', perPack: 1 },
       ],
     },
   ];
 
-  // --- 模块 2：5 大经典融合宠路线与进阶资质门槛 ---
+  // --- 模块 2：6 大热门融合宠路线与进阶资质门槛（新增皎晶白虎）---
   const FUSIONS = [
+    {
+      id: 'whitetiger', name: '皎晶白虎',
+      tiers: { t1: 5400, t2: 5600, t3: 5800 },
+      steps: [
+        { result: '岩虎', recipe: '40级剑齿虎 + 40级剑齿虎', stones: 2 },
+        { result: '岩晶虎', recipe: '45级岩虎 + 45级剑齿虎王', stones: 4 },
+        { result: '邪晶虎', recipe: '50级岩晶虎 + 50级岩火剑齿虎', stones: 8 },
+        { result: '皎晶白虎', recipe: '55级邪晶虎 + 55级岩火剑齿虎王', stones: 16 },
+      ],
+    },
     {
       id: 'rabbit', name: '疯疯兔',
       tiers: { t1: 5280, t2: 5580, t3: 5700 },
@@ -274,7 +475,7 @@
   let feedCat = 'all';
   let feedKw = '';
   let cart = []; // [{ id, name, packs }]
-  let activeFusionId = 'bear';
+  let activeFusionId = 'whitetiger';
   let ownedSteps = {}; // { fusionId: Set<stepIdx> }
   let cookMode = 'search';
   let cookKw = '';

@@ -392,7 +392,7 @@ body {
 /* 融合模块 */
 .fusion-picker {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 
