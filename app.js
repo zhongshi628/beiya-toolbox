@@ -739,4 +739,11 @@
   renderCookList();
   renderRunes();
   renderSpawns();
+
+  // 注册 PWA 离线缓存（支持添加到手机主屏幕离线使用）
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();

@@ -1,0 +1,118 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'app.js'
+      - 'icon-512.png'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Prepare web assets and Capacitor project
+        run: |
+          mkdir -p /tmp/cap-app/www
+          cp index.html style.css app.js manifest.json sw.js icon-192.png icon-512.png /tmp/cap-app/www/
+          cd /tmp/cap-app
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.frio.beiyatoolbox",
+            "appName": "贝雅全能工具箱",
+            "webDir": "www",
+            "android": {
+              "backgroundColor": "#0b1215"
+            }
+          }
+          EOF
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply custom hand-painted app icon
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          src = os.path.abspath("icon-512.png")
+          res_dir = "/tmp/cap-app/android/app/src/main/res"
+          sizes = {
+            "mipmap-mdpi": 48,
+            "mipmap-hdpi": 72,
+            "mipmap-xhdpi": 96,
+            "mipmap-xxhdpi": 144,
+            "mipmap-xxxhdpi": 192,
+          }
+          fg_sizes = {
+            "mipmap-mdpi": 108,
+            "mipmap-hdpi": 162,
+            "mipmap-xhdpi": 216,
+            "mipmap-xxhdpi": 324,
+            "mipmap-xxxhdpi": 432,
+          }
+          for folder, sz in sizes.items():
+            out_dir = os.path.join(res_dir, folder)
+            os.makedirs(out_dir, exist_ok=True)
+            for name in ("ic_launcher.png", "ic_launcher_round.png"):
+              subprocess.run(["convert", src, "-resize", f"{sz}x{sz}", os.path.join(out_dir, name)], check=True)
+            fgsz = fg_sizes[folder]
+            inner = int(fgsz * 0.72)
+            subprocess.run([
+              "convert", src, "-resize", f"{inner}x{inner}",
+              "-background", "#F5F0E4", "-gravity", "center", "-extent", f"{fgsz}x{fgsz}",
+              os.path.join(out_dir, "ic_launcher_foreground.png")
+            ], check=True)
+          bg_xml = os.path.join(res_dir, "values", "ic_launcher_background.xml")
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, "w") as f:
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n  <color name="ic_launcher_background">#F5F0E4</color>\n</resources>\n')
+          print("Custom icons generated successfully.")
+          PY
+
+      - name: Build Android APK
+        run: |
+          cd /tmp/cap-app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/beiya-toolbox-android.apk"
+          ls -lh "$GITHUB_WORKSPACE/beiya-toolbox-android.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: beiya-toolbox-android-apk
+          path: beiya-toolbox-android.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view apk-latest >/dev/null 2>&1; then
+            gh release upload apk-latest beiya-toolbox-android.apk --clobber
+          else
+            gh release create apk-latest beiya-toolbox-android.apk \
+              --title "Android APK 安装包（贝雅全能工具箱）" \
+              --notes "《创造与魔法 · 贝雅全能工具箱》安卓原生安装包（Capacitor 封装，内置手绘水彩图标，支持完全离线使用）。直接下载 beiya-toolbox-android.apk 即可安装。"
+          fi
